@@ -1,0 +1,12 @@
+[project]
+name = "house-price"
+version = "0.1.0"
+description = "Simple house price prediction training project"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "fastapi",
+    "uvicorn",
+    "uuid",
+]
