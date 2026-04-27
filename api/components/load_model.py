@@ -1,13 +1,12 @@
 import numpy as np
-import json
+import joblib
 
 class LoadModel:
     def __init__(self):
         self._load_model()
 
     def _load_model(self):
-        with open("model/data.json", "r") as f:
-            model_data = json.load(f)
+        model_data = joblib.load("model/model.joblib")
         self.weights = np.array(model_data["weights"])
         self.bias = np.array(model_data["bias"])
         self.x_mean = np.array(model_data["x_mean"])

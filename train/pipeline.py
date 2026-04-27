@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-import json
+import joblib
 
 data = pd.read_csv('train/data.csv')
 X = data[["area_m2", "bedrooms", "house_age_years"]].to_numpy().reshape(-1, 3)
@@ -48,5 +48,4 @@ model = {
     "y_std": Y_train_std.tolist(),
 }
 
-with open("model/data.json", "w") as f:
-    json.dump(model, f, indent=4)
+joblib.dump(model, "model/model.joblib")
